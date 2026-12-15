@@ -1,4 +1,6 @@
-﻿namespace OOP_Session03
+﻿using OOP_Session03.smart_delivery;
+
+namespace OOP_Session03
 {
     internal class Program
     {
@@ -84,6 +86,60 @@
               (Note: A child class could only hide it using the `new` keyword, which is 
               Method Hiding, not Overriding).
             */
+            #endregion
+            #region question 3
+            Driver driver = new Driver(101, "Ahmed Mohamed", "01000000000");
+            DeliveryCenter center = new DeliveryCenter(10);
+            center.Driver = driver;
+            DeliveryAddress addr1 = new DeliveryAddress("10 Tahrir St", "Cairo", 24);
+            DeliveryAddress addr2 = new DeliveryAddress("25 Nasr City", "Cairo", 34);
+            DeliveryAddress addr3 = new DeliveryAddress("Alexanderplatz 1", "Berlin", 10);
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3m, 80m, addr1);
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, 30m, addr2);
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8m, 120m, "Germany", 100m, addr3);
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+            center.PrintAllShipments();
+
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            DeliveryHelper.PrintShipmentDetails(standard);
+            Console.WriteLine();
+            DeliveryHelper.PrintShipmentDetails(express);
+            Console.WriteLine();
+            DeliveryHelper.PrintShipmentDetails(international);
+            Console.WriteLine();
+            Console.WriteLine("Updating Weight.");
+            Console.WriteLine($"Original Weight: {standard.Weight} KG");
+
+            standard.UpdateWeight(5m);
+            Console.WriteLine($"Updated Weight: {standard.Weight} KG");
+
+            standard.UpdateWeight(5m, 0.5m);
+            Console.WriteLine($"Updated Weight After Packing: {standard.Weight} KG");
+            Console.WriteLine();
+
+            Console.WriteLine("Printing Using Shipment []");
+            Shipment[] mixedShipments = new Shipment[]
+            {
+                standard,
+                express,
+                international
+            };
+
+            foreach (Shipment s in mixedShipments)
+            {
+                s.PrintShipment();
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("--- Demonstrating Sealed Class & Sealed Method ---");
+            CompletedShipment completed = new CompletedShipment("SH004", "Headphones", 1m, 40m, addr1, DateTime.Now);
+            completed.PrintShipment();
+            Console.WriteLine();
+
+            PriorityInternationalShipment priorityIntl = new PriorityInternationalShipment("SH005", "Medical Device", 4m, 150m, "USA", 200m, addr3);
+            priorityIntl.GenerateCustomsReport();
             #endregion
         }
     }

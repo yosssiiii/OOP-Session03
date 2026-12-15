@@ -26,6 +26,7 @@
                - Resolved at runtime (Dynamic Binding).
 
 
+
             b) What is the difference between Static Binding and Dynamic Binding?
             -------------------------------------------------------------------------------
             1. Static Binding (Early Binding):

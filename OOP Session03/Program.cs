@@ -43,6 +43,48 @@
             */
 
             #endregion
+            #region question 2
+            /*
+            
+            a) What is the purpose of the sealed keyword when applied to a class?
+            -------------------------------------------------------------------------------
+            - When applied to a class `sealed` keyword prevents any other class from inheriting from it.
+            - Purpose:
+              1. Design & Security: Protects the class's logic and prevents unintended 
+                 modifications or extensions through inheritance (similar to built-in C# 
+                 classes like `string`).
+              2. Freezing the Hierarchy: Marks the end of an inheritance chain when a class 
+                 represents a final, complete concept.
+              3. Performance: Allows the CLR/JIT compiler to optimize method calls since it 
+                 knows no derived classes exist.
+          
+            b) What is the difference between a sealed class and a sealed method?
+            -------------------------------------------------------------------------------
+            1. Sealed Class:
+               - Applied at the CLASS level (`sealed class X`).
+               - Blocks inheritance completely—NO class can inherit from X at all.
+               - Can be applied to any standalone or derived class.
+
+            2. Sealed Method:
+               - Applied at the METHOD level 
+               - Other classes CAN still inherit from the class, and can still override 
+                 other virtual methods—they are only blocked from overriding that specific 
+                 sealed method.
+               - In C#, `sealed` on a method MUST always be paired with `override` (you 
+                 cannot seal a regular non-overridden method).
+
+            c) Can a sealed method be overridden? Why?
+            -------------------------------------------------------------------------------
+            - No, a sealed method CANNOT be overridden by any further derived classes 
+              (doing so causes a compile-time error).
+            - Why?
+              Because the whole point of `sealed override` is to lock and finalize that 
+              specific method's implementation at that point in the inheritance hierarchy, 
+              guaranteeing that child classes use that exact behavior without altering it.
+              (Note: A child class could only hide it using the `new` keyword, which is 
+              Method Hiding, not Overriding).
+            */
+            #endregion
         }
     }
 }
